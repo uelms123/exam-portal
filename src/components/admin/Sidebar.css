@@ -1,0 +1,415 @@
+/* Sidebar Toggle Button */
+.sidebar-toggle {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 1100;
+  background: #ffffff;
+  color: #000;
+  border: 1px solid #e2e8f0;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebar-toggle:hover {
+  background: #f7fafc;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.sidebar-toggle.open {
+  left: 270px;
+}
+
+/* Main Sidebar */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  background: #ffffff;
+  color: #000;
+  z-index: 1000;
+  transition: width 0.3s ease-in-out, transform 0.3s ease-in-out;
+  box-shadow: 4px 0 20px rgba(0, 0, 0, 0.1);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #e2e8f0;
+}
+
+.sidebar-open {
+  width: 280px;
+  transform: translateX(0);
+}
+
+
+
+/* Sidebar Header */
+.sidebar-header {
+  padding: 60px 20px 20px;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: center;
+}
+
+.sidebar-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0;
+  color: #000;
+  transition: opacity 0.3s ease;
+  white-space: nowrap;
+}
+
+.sidebar-title.hidden {
+  opacity: 0;
+}
+
+/* Sidebar Menu */
+.sidebar-menu {
+  list-style: none;
+  padding: 20px 0;
+  margin: 0;
+  flex-grow: 1;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.sidebar-item {
+  margin: 8px 15px;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  padding: 15px 20px;
+  text-decoration: none;
+  color: #4a5568;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.sidebar-link::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.05), transparent);
+  transition: left 0.5s ease;
+}
+
+.sidebar-link:hover::before {
+  left: 100%;
+}
+
+.sidebar-link:hover {
+  background: #f7fafc;
+  color: #000;
+  transform: translateX(5px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar-link:active {
+  transform: translateX(3px) scale(0.98);
+}
+
+.sidebar-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  margin-right: 10px;
+  transition: transform 0.3s ease;
+  opacity: 1;
+  flex-shrink: 0;
+  color: #4a5568;
+}
+
+.sidebar-label {
+  font-weight: 500;
+  font-size: 1rem;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  white-space: nowrap;
+  color: #4a5568;
+}
+
+.sidebar-label.hidden {
+  opacity: 0;
+  transform: translateX(-10px);
+}
+
+/* Profile Section */
+.sidebar-profile {
+  margin: 20px 15px;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 20px;
+  position: relative;
+}
+
+.profile-button {
+  display: flex;
+  align-items: center;
+  padding: 15px 20px;
+  text-decoration: none;
+  color: #4a5568;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  background: none;
+  border: none;
+  width: 100%;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.profile-button:hover {
+  background: #f7fafc;
+  color: #000;
+  transform: translateX(5px);
+}
+
+.profile-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.05), transparent);
+  transition: left 0.5s ease;
+}
+
+.profile-button:hover::before {
+  left: 100%;
+}
+
+.profile-popup {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  margin-bottom: 10px;
+  background: #f7fafc;
+  color: #000;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 10px;
+  width: calc(100% - 30px);
+  margin-left: 15px;
+  z-index: 1002;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.logout-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  color: #e53e3e;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  border-radius: 4px;
+  transition: background 0.3s ease;
+  width: 100%;
+  text-align: left;
+}
+
+.logout-button:hover {
+  background: #edf2f7;
+}
+
+/* Overlay for mobile */
+.sidebar-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+  display: none;
+}
+
+.sidebar-open + .sidebar-overlay {
+  display: block;
+}
+
+/* Active state */
+.sidebar-link.active {
+  background: #f7fafc;
+  color: #000;
+}
+
+.sidebar-link.active .sidebar-icon {
+  transform: scale(1.1);
+  color: #000;
+}
+
+/* Styles for collapsed sidebar */
+.sidebar-closed .sidebar-item,
+.sidebar-closed .sidebar-header {
+  display: none;
+}
+
+.sidebar-closed .sidebar-profile {
+  display: block; /* Ensure profile section is visible */
+  padding: 10px 15px;
+  margin: 0;
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+}
+
+.sidebar-closed .profile-button {
+  justify-content: center;
+  padding: 10px;
+  margin: 0;
+}
+
+.sidebar-closed .profile-button .sidebar-icon {
+  margin-right: 0;
+  color: #4a5568;
+}
+
+.sidebar-closed .profile-button .sidebar-label {
+  display: none;
+}
+
+/* Tooltip for collapsed state */
+.sidebar-closed .sidebar-link::after,
+.sidebar-closed .profile-button::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #333333;
+  color: #ffffff;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  z-index: 1002;
+  pointer-events: none;
+  margin-left: 10px;
+}
+
+.sidebar-closed .sidebar-link:hover::after,
+.sidebar-closed .profile-button:hover::after {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Triangle pointer for tooltip */
+.sidebar-closed .sidebar-link:hover::before,
+.sidebar-closed .profile-button:hover::before {
+  content: '';
+  position: absolute;
+  left: 85px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 6px solid transparent;
+  border-right-color: #333333;
+  z-index: 1002;
+}
+
+/* Custom Scrollbar */
+.sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* Animation for sidebar content */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Focus styles for accessibility */
+.sidebar-toggle:focus,
+.profile-button:focus {
+  outline: 2px solid #000;
+  outline-offset: 2px;
+}
+
+.sidebar-link:focus {
+  outline: 2px solid rgba(0, 0, 0, 0.3);
+  outline-offset: 2px;
+}
+
+/* Mobile Responsive Design */
+@media (max-width: 768px) {
+  .sidebar-open {
+    width: 280px;
+    transform: translateX(0);
+  }
+  .sidebar-overlay {
+    display: block;
+  }
+  .profile-popup {
+    width: calc(100% - 60px);
+    left: 15px;
+    margin-left: 15px;
+  }
+  .sidebar-toggle.open {
+    left: 270px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sidebar-open {
+    width: 100vw;
+  }
+  .sidebar-header {
+    padding: 60px 15px 20px;
+  }
+  .sidebar-title {
+    font-size: 1.3rem;
+  }
+  .sidebar-item {
+    margin: 6px 10px;
+  }
+  .sidebar-link,
+  .profile-button {
+    padding: 12px 15px;
+  }
+  .profile-popup {
+    width: calc(100% - 50px);
+    left: 10px;
+    margin-left: 15px;
+  }
+  .sidebar-toggle.open {
+    left: calc(100vw - 60px);
+  }
+}

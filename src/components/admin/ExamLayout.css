@@ -1,0 +1,72 @@
+.exam-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.exam-sidebar {
+  width: 250px;
+  background: #f8f9fa;
+  padding: 20px;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+  position: fixed;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.exam-sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.exam-sidebar li {
+  margin-bottom: 10px;
+}
+
+.exam-sidebar a {
+  text-decoration: none;
+  color: #333;
+  padding: 10px;
+  display: block;
+  border-radius: 5px;
+  transition: background 0.3s;
+}
+
+.exam-sidebar a:hover {
+  background: #007bff;
+  color: white;
+}
+
+.exam-content {
+  flex: 1;
+  margin-left: 250px; 
+  padding: 20px;
+  width: 100%; 
+  box-sizing: border-box; 
+  overflow-x: auto; 
+}
+
+@media (max-width: 768px) {
+  .exam-sidebar {
+    width: 200px;
+  }
+  .exam-content {
+    margin-left: 200px;
+    padding: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .exam-layout {
+    flex-direction: column;
+  }
+  .exam-sidebar {
+    width: 100%;
+    position: relative;
+    height: auto;
+  }
+  .exam-content {
+    margin-left: 0;
+    padding: 10px;
+    width: 100%;
+  }
+}

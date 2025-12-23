@@ -1,0 +1,434 @@
+/* Container for the entire BatchDetails component */
+.hierarchy-container-bat {
+  display: flex;
+  min-height: 100vh;
+  background: #f7fafc;
+}
+
+/* Main content area */
+.hierarchy-content-bat {
+  flex: 1;
+  transition: margin-left 0.3s ease-in-out;
+  padding: clamp(16px, 4vw, 24px);
+}
+
+/* Sidebar open/closed states */
+.hierarchy-content-bat.sidebar-open-bat {
+  margin-left: 250px;
+}
+
+.hierarchy-content-bat.sidebar-closed-bat {
+  margin-left: 0;
+}
+
+@media (min-width: 769px) {
+  .hierarchy-content-bat.sidebar-closed-bat {
+    margin-left: 60px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hierarchy-content-bat.sidebar-open-bat {
+    margin-left: 0;
+  }
+}
+
+/* Mobile navbar styles */
+.hierarchy-mobile-navbar-bat {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(14px, 3.5vw, 18px);
+  height: clamp(70px, 18vw, 80px);
+  z-index: 900;
+}
+
+.hierarchy-toggle-button-bat {
+  background: none;
+  border: none;
+  font-size: clamp(20px, 5vw, 24px);
+  color: #4a5568;
+  cursor: pointer;
+  padding: clamp(8px, 2vw, 10px);
+}
+
+.hierarchy-toggle-button-bat:hover {
+  color: #2d3748;
+}
+
+.hierarchy-back-button-mobile-bat {
+  background: none;
+  border: none;
+  font-size: clamp(20px, 5vw, 24px);
+  color: #4a5568;
+  cursor: pointer;
+  padding: clamp(8px, 2vw, 10px);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s;
+}
+
+.hierarchy-back-button-mobile-bat:hover {
+  color: #2d3748;
+}
+
+.hierarchy-navbar-title-bat {
+  font-size: clamp(18px, 4vw, 22px);
+  font-weight: 700;
+  color: #1a202c;
+  margin: 0;
+  text-align: center;
+  flex-grow: 1;
+}
+
+/* Page container */
+.hierarchy-page-container-bat {
+  padding: clamp(16px, 5vw, 40px);
+  max-width: 1400px;
+  margin: 20px auto;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+  min-height: calc(100vh - 40px);
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .hierarchy-page-container-bat {
+    margin-top: clamp(80px, 20vw, 90px);
+  }
+}
+
+/* Page header */
+.hierarchy-page-header-bat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: clamp(16px, 5vw, 40px);
+}
+
+@media (min-width: 769px) {
+  .hierarchy-page-header-bat {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .hierarchy-page-header-bat {
+    flex-direction: column;
+    align-items: stretch;
+    gap: clamp(8px, 2vw, 12px);
+  }
+}
+
+.hierarchy-page-title-bat {
+  font-size: clamp(24px, 5vw, 36px);
+  font-weight: 700;
+  color: #1a202c;
+  margin-bottom: clamp(8px, 2vw, 16px);
+}
+
+@media (min-width: 769px) {
+  .hierarchy-page-title-bat {
+    margin-bottom: 0;
+  }
+}
+
+.hierarchy-button-group-bat {
+  display: flex;
+  gap: clamp(8px, 2vw, 12px);
+}
+
+/* Buttons */
+.hierarchy-primary-button-bat {
+  padding: clamp(8px, 2.5vw, 12px) clamp(16px, 4vw, 24px);
+  background: #10b981;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: clamp(14px, 3vw, 16px);
+  font-weight: 600;
+  transition: all 0.3s ease;
+  width: 100%;
+  max-width: 200px;
+}
+
+.hierarchy-primary-button-bat:hover:not(:disabled) {
+  background: #059669;
+  transform: translateY(-2px);
+}
+
+.hierarchy-primary-button-bat:disabled {
+  background: #a0aec0;
+  cursor: not-allowed;
+}
+
+.hierarchy-secondary-button-bat {
+  padding: clamp(8px, 2.5vw, 12px) clamp(16px, 4vw, 24px);
+  background: #718096;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: clamp(14px, 3vw, 16px);
+  font-weight: 600;
+  transition: all 0.3s ease;
+  width: 100%;
+  max-width: 200px;
+}
+
+.hierarchy-secondary-button-bat:hover:not(:disabled) {
+  background: #5a6270;
+  transform: translateY(-2px);
+}
+
+.hierarchy-secondary-button-bat:disabled {
+  background: #cbd5e0;
+  cursor: not-allowed;
+}
+
+.hierarchy-back-button-bat {
+  padding: clamp(8px, 2.5vw, 12px) clamp(16px, 4vw, 24px);
+  background: #718096;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: clamp(14px, 3vw, 16px);
+  font-weight: 600;
+  transition: all 0.3s ease;
+  width: 100%;
+  max-width: 200px;
+}
+
+.hierarchy-back-button-bat:hover {
+  background: #5a6270;
+  transform: translateY(-2px);
+}
+
+/* Search section */
+.hierarchy-search-section-bat {
+  margin-bottom: clamp(16px, 4vw, 24px);
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 2vw, 12px);
+}
+
+.hierarchy-search-input-bat {
+  width: 100%;
+  padding: clamp(8px, 2.5vw, 12px);
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: clamp(14px, 3vw, 16px);
+}
+
+.hierarchy-clear-search-button-bat {
+  padding: clamp(6px, 2vw, 8px) clamp(12px, 3vw, 16px);
+  background: #e53e3e;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: clamp(12px, 2.5vw, 14px);
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.hierarchy-clear-search-button-bat:hover {
+  background: #c53030;
+  transform: translateY(-2px);
+}
+
+/* Student list */
+.hierarchy-user-list-bat {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 2vw, 12px);
+}
+
+.hierarchy-user-item-bat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: clamp(12px, 3vw, 16px);
+  background: #f7fafc;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hierarchy-user-item-bat:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.hierarchy-user-email-bat {
+  font-size: clamp(14px, 3vw, 16px);
+  color: #2d3748;
+  transition: color 0.3s ease;
+}
+
+.hierarchy-user-item-bat:hover .hierarchy-user-email-bat {
+  color: #10b981;
+}
+
+.hierarchy-user-delete-button-bat {
+  background: none;
+  border: none;
+  font-size: clamp(16px, 4vw, 18px);
+  color: #e53e3e;
+  cursor: pointer;
+  padding: clamp(8px, 2vw, 10px);
+  border-radius: 6px;
+  transition: color 0.2s;
+}
+
+.hierarchy-user-delete-button-bat:hover {
+  color: #c53030;
+}
+
+.hierarchy-user-delete-button-bat:disabled {
+  color: #a0aec0;
+  cursor: not-allowed;
+}
+
+/* Modal styles */
+.hierarchy-modal-overlay-bat {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.hierarchy-modal-content-bat {
+  background: white;
+  border-radius: 12px;
+  padding: clamp(16px, 4vw, 24px);
+  max-width: 500px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  animation: slideUp 0.3s ease-in-out;
+}
+
+@media (max-width: 768px) {
+  .hierarchy-modal-content-bat.hierarchy-modal-mobile-bat {
+    width: 90%;
+    padding: clamp(12px, 3vw, 16px);
+  }
+}
+
+.hierarchy-modal-header-bat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: clamp(16px, 4vw, 24px);
+}
+
+.hierarchy-modal-header-bat h3 {
+  margin: 0;
+  font-size: clamp(18px, 4vw, 22px);
+  font-weight: 700;
+  color: #1a202c;
+}
+
+.hierarchy-close-button-bat {
+  background: none;
+  border: none;
+  font-size: clamp(20px, 5vw, 24px);
+  color: #4a5568;
+  cursor: pointer;
+}
+
+.hierarchy-close-button-bat:hover {
+  color: #2d3748;
+}
+
+.hierarchy-modal-body-bat {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 4vw, 24px);
+}
+
+.hierarchy-form-section-bat {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 3vw, 16px);
+}
+
+.hierarchy-form-section-bat h4 {
+  margin: 0;
+  font-size: clamp(16px, 3.5vw, 18px);
+  font-weight: 600;
+  color: #2d3748;
+}
+
+.hierarchy-form-input-bat {
+  width: 100%;
+  padding: clamp(8px, 2.5vw, 12px);
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: clamp(14px, 3vw, 16px);
+}
+
+.hierarchy-file-upload-section-bat {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 2.5vw, 12px);
+}
+
+.hierarchy-file-input-bat {
+  display: none;
+}
+
+.hierarchy-file-label-bat {
+  padding: clamp(8px, 2.5vw, 12px);
+  background: #edf2f7;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  text-align: center;
+  cursor: pointer;
+  font-size: clamp(14px, 3vw, 16px);
+  transition: all 0.3s ease;
+}
+
+.hierarchy-file-label-bat:hover {
+  background: #e2e8f0;
+}
+
+.hierarchy-csv-info-bat {
+  font-size: clamp(12px, 2.5vw, 14px);
+  color: #718096;
+  margin-top: clamp(6px, 1.5vw, 8px);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}

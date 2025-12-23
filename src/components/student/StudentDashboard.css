@@ -1,0 +1,57 @@
+/* StudentDashboard.css */
+.student-dashboard {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background-color: #f5f6fa; 
+  color: #333;
+}
+
+/* Heading styles */
+.student-dashboard h2 {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: #1a73e8; 
+}
+
+/* Paragraph styles */
+.student-dashboard p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #555;
+  margin-bottom: 20px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .student-dashboard {
+    padding: 15px;
+  }
+
+  .student-dashboard h2 {
+    font-size: 1.5rem;
+  }
+
+  .student-dashboard p {
+    font-size: 1rem;
+  }
+}
+
+.main-content.sidebar-open .student-dashboard {
+  margin-left: 250px; 
+  transition: margin-left 0.3s ease;
+}
+
+.main-content.sidebar-closed .student-dashboard {
+  margin-left: 60px; 
+  transition: margin-left 0.3s ease;
+}
+
+@media (max-width: 768px) {
+  .main-content.sidebar-open .student-dashboard,
+  .main-content.sidebar-closed .student-dashboard {
+    margin-left: 0; 
+  }
+}
